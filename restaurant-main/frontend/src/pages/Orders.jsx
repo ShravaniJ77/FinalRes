@@ -33,10 +33,10 @@ export default function Orders() {
     <div className="space-y-12 animate-in fade-in duration-700">
       <header className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 border-b border-forest/10 pb-6">
         <div>
-          <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2">Live Status</p>
-          <h2 className="text-4xl font-serif text-forest-dark">Kitchen Queue</h2>
+          <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2 font-royal">Live Status</p>
+          <h2 className="text-4xl font-royal text-forest-dark">Kitchen Queue</h2>
         </div>
-        <div className="flex items-center gap-3 bg-white border border-forest/10 text-forest-dark px-5 py-3 rounded-full font-medium shadow-sm">
+        <div className="flex items-center gap-3 bg-white border border-forest/10 text-forest-dark px-5 py-3 rounded-full font-medium shadow-sm font-sans">
           <Clock size={20} className="text-gold animate-pulse" />
           <span className="tracking-wide">{orders.length} Active Orders</span>
         </div>
@@ -49,21 +49,21 @@ export default function Orders() {
             
             <div className="flex justify-between items-start mb-6 pt-2">
               <div>
-                <h3 className="text-2xl font-serif text-forest-dark">Table {order.table_number}</h3>
-                <p className="text-xs text-forest-light tracking-wide uppercase mt-1">Order #{order.id} • {new Date(order.created_at).toLocaleTimeString()}</p>
+                <h3 className="text-2xl font-royal text-forest-dark">Table {order.table_number}</h3>
+                <p className="text-xs text-forest-light tracking-wide uppercase mt-1 font-sans">Order #{order.id} • {new Date(order.created_at).toLocaleTimeString()}</p>
               </div>
-              <span className="px-4 py-1.5 bg-forest/5 text-forest-dark border border-forest/10 text-xs font-bold rounded-full uppercase tracking-wider">
+              <span className="px-4 py-1.5 bg-forest/5 text-forest-dark border border-forest/10 text-xs font-bold rounded-full uppercase tracking-wider font-sans">
                 {order.status}
               </span>
             </div>
 
             <div className="flex-1 mb-8">
-              <p className="font-serif text-xl text-forest-dark">Total: <span className="text-gold font-bold">${order.total.toFixed(2)}</span></p>
+              <p className="font-royal text-xl text-forest-dark">Total: <span className="text-gold font-bold">${order.total.toFixed(2)}</span></p>
             </div>
 
             <button 
               onClick={() => completeOrder(order.id)}
-              className="mt-auto w-full bg-forest hover:bg-forest-dark text-cream font-bold tracking-widest uppercase text-xs py-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
+              className="mt-auto w-full bg-forest hover:bg-forest-dark text-cream font-bold tracking-widest uppercase text-xs py-4 rounded-xl flex items-center justify-center gap-2 transition-colors font-royal"
             >
               <CheckCircle2 size={18} strokeWidth={2} /> Mark Ready
             </button>
@@ -72,8 +72,8 @@ export default function Orders() {
         {orders.length === 0 && (
           <div className="col-span-full py-24 text-center text-forest-light/60 bg-white/50 rounded-[2rem] border border-dashed border-forest/20">
             <CheckCircle2 size={56} className="mx-auto mb-6 opacity-40 text-forest" strokeWidth={1} />
-            <p className="text-2xl font-serif text-forest-dark mb-2">No pending orders</p>
-            <p className="font-medium tracking-wide">The kitchen is clear.</p>
+            <p className="text-2xl font-royal text-forest-dark mb-2">No pending orders</p>
+            <p className="font-medium tracking-wide font-sans">The kitchen is clear.</p>
           </div>
         )}
       </div>

@@ -32,8 +32,8 @@ export default function Dashboard() {
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <header className="text-center">
-        <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2">Overview</p>
-        <h2 className="text-4xl font-serif text-forest-dark">Business Performance</h2>
+        <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2 font-royal">Overview</p>
+        <h2 className="text-4xl font-royal text-forest-dark">Business Performance</h2>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -43,7 +43,7 @@ export default function Dashboard() {
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Total Revenue</p>
-            <p className="text-3xl font-serif text-forest-dark">${(summary.total_revenue || 0).toFixed(2)}</p>
+            <p className="text-3xl font-royal text-forest-dark">${(summary.total_revenue || 0).toFixed(2)}</p>
           </div>
         </div>
 
@@ -53,7 +53,7 @@ export default function Dashboard() {
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Total Bills Generated</p>
-            <p className="text-3xl font-serif text-forest-dark">{summary.total_bills || 0}</p>
+            <p className="text-3xl font-royal text-forest-dark">{summary.total_bills || 0}</p>
           </div>
         </div>
 
@@ -63,7 +63,7 @@ export default function Dashboard() {
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Avg. Order Value</p>
-            <p className="text-3xl font-serif text-forest-dark">
+            <p className="text-3xl font-royal text-forest-dark">
               ${summary.total_bills > 0 ? (summary.total_revenue / summary.total_bills).toFixed(2) : '0.00'}
             </p>
           </div>
@@ -76,9 +76,9 @@ export default function Dashboard() {
         <div className="flex items-center justify-between mb-8 relative z-10">
           <div className="flex items-center gap-3">
             <Activity className="text-gold" strokeWidth={1.5} />
-            <h3 className="text-2xl font-serif">Live System Logs</h3>
+            <h3 className="text-2xl font-royal">Live System Logs</h3>
           </div>
-          <button onClick={fetchLogs} className="text-xs uppercase tracking-wider font-semibold bg-white/10 px-5 py-2.5 rounded-full hover:bg-white/20 transition-colors backdrop-blur-sm">
+          <button onClick={fetchLogs} className="text-xs uppercase tracking-wider font-semibold bg-white/10 px-5 py-2.5 rounded-full hover:bg-white/20 transition-colors backdrop-blur-sm font-royal">
             Refresh
           </button>
         </div>
@@ -90,15 +90,15 @@ export default function Dashboard() {
                 <div className={`w-2.5 h-2.5 rounded-full shadow-lg ${log.event === 'Order Placed' ? 'bg-gold shadow-gold/50' : 'bg-cream shadow-cream/50'}`}></div>
               </div>
               <div className="flex-1">
-                <p className="font-semibold text-lg font-serif mb-1 tracking-wide">{log.event}</p>
+                <p className="font-semibold text-lg font-royal mb-1 tracking-wide">{log.event}</p>
                 <p className="text-sm text-cream/70 font-sans leading-relaxed">{log.details}</p>
               </div>
-              <div className="text-xs font-medium text-cream/50 tracking-wider">
+              <div className="text-xs font-medium text-cream/50 tracking-wider font-sans">
                 {new Date(log.timestamp).toLocaleTimeString()}
               </div>
             </div>
           ))}
-          {logs.length === 0 && <p className="text-cream/50 text-center py-8 font-serif italic text-lg">No logs found.</p>}
+          {logs.length === 0 && <p className="text-cream/50 text-center py-8 font-royal italic text-lg">No logs found.</p>}
         </div>
       </div>
     </div>

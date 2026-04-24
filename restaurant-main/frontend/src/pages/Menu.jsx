@@ -51,19 +51,19 @@ export default function Menu() {
       {/* Menu List */}
       <div className="flex-1 space-y-12">
         <header>
-          <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2">Our Offerings</p>
-          <h2 className="text-4xl font-serif text-forest-dark">Dining Menu</h2>
+          <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2 font-royal">Our Offerings</p>
+          <h2 className="text-4xl font-royal text-forest-dark">Dining Menu</h2>
         </header>
 
         {categories.map(cat => (
           <div key={cat} className="space-y-6">
-            <h3 className="text-2xl font-serif text-forest-dark border-b border-forest/10 pb-4">{cat}</h3>
+            <h3 className="text-2xl font-royal text-forest-dark border-b border-forest/10 pb-4">{cat}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {menuItems.filter(m => m.category === cat).map(item => (
                 <div key={item.id} className="bg-white p-6 rounded-[1.5rem] shadow-sm border border-cream-dark flex justify-between items-center group hover:shadow-md transition-all duration-300">
                   <div>
-                    <h4 className="font-serif text-lg font-semibold text-forest-dark mb-1 group-hover:text-gold transition-colors">{item.name}</h4>
-                    <p className="text-forest-light font-medium">${item.price.toFixed(2)}</p>
+                    <h4 className="font-royal text-lg font-semibold text-forest-dark mb-1 group-hover:text-gold transition-colors">{item.name}</h4>
+                    <p className="text-forest-light font-medium font-sans">${item.price.toFixed(2)}</p>
                   </div>
                   <button 
                     onClick={() => addToCart(item)}
@@ -83,33 +83,33 @@ export default function Menu() {
         <div className="bg-forest-dark text-cream p-8 rounded-[2rem] sticky top-8 shadow-2xl">
           <div className="flex items-center gap-3 mb-8 border-b border-white/10 pb-6">
             <ShoppingCart className="text-gold" strokeWidth={1.5} />
-            <h3 className="text-2xl font-serif">Current Order</h3>
+            <h3 className="text-2xl font-royal">Current Order</h3>
           </div>
 
           <div className="mb-8">
-            <label className="block text-xs uppercase tracking-wider text-cream/70 mb-2">Table Number</label>
+            <label className="block text-xs uppercase tracking-wider text-cream/70 mb-2 font-royal">Table Number</label>
             <input 
               type="number" 
               value={tableNumber} 
               onChange={e => setTableNumber(e.target.value)}
-              className="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 outline-none focus:border-gold transition-colors text-cream font-medium"
+              className="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 outline-none focus:border-gold transition-colors text-cream font-medium font-sans"
             />
           </div>
 
           <div className="space-y-4 mb-8 max-h-64 overflow-y-auto pr-2 custom-scrollbar">
             {cart.map(item => (
-              <div key={item.id} className="flex justify-between items-center text-sm font-medium border-b border-white/5 pb-3 last:border-0">
+              <div key={item.id} className="flex justify-between items-center text-sm font-medium border-b border-white/5 pb-3 last:border-0 font-sans">
                 <div className="text-cream/90">
                   <span className="text-gold mr-2">{item.quantity}x</span> {item.name}
                 </div>
-                <div className="font-serif">${(item.price * item.quantity).toFixed(2)}</div>
+                <div className="font-royal">${(item.price * item.quantity).toFixed(2)}</div>
               </div>
             ))}
-            {cart.length === 0 && <p className="text-cream/50 text-sm font-serif italic text-center py-4">Your order is empty</p>}
+            {cart.length === 0 && <p className="text-cream/50 text-sm font-royal italic text-center py-4">Your order is empty</p>}
           </div>
 
           <div className="border-t border-white/10 pt-6 mb-8">
-            <div className="flex justify-between items-center text-xl font-serif">
+            <div className="flex justify-between items-center text-xl font-royal">
               <span className="text-cream/80">Total</span>
               <span className="text-gold font-semibold">${total.toFixed(2)}</span>
             </div>
@@ -118,7 +118,7 @@ export default function Menu() {
           <button 
             onClick={placeOrder}
             disabled={cart.length === 0}
-            className="w-full bg-gold hover:bg-gold-light text-forest-dark font-bold tracking-wider uppercase text-sm py-4 rounded-xl flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-gold/20"
+            className="w-full bg-gold hover:bg-gold-light text-forest-dark font-bold tracking-wider uppercase text-sm py-4 rounded-xl flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-gold/20 font-royal"
           >
             <Send size={18} strokeWidth={2} /> Place Order
           </button>

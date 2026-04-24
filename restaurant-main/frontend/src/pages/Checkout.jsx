@@ -37,8 +37,8 @@ export default function Checkout() {
   return (
     <div className="max-w-2xl mx-auto space-y-12 animate-in fade-in duration-700">
       <header className="text-center">
-        <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2">Billing</p>
-        <h2 className="text-4xl font-serif text-forest-dark">Checkout & Receipt</h2>
+        <p className="text-sm tracking-[0.2em] text-gold uppercase mb-2 font-royal">Billing</p>
+        <h2 className="text-4xl font-royal text-forest-dark">Checkout & Receipt</h2>
       </header>
 
       <div className="bg-white p-10 rounded-[2.5rem] shadow-xl border border-cream-dark">
@@ -48,18 +48,18 @@ export default function Checkout() {
             placeholder="Enter Order ID" 
             value={orderId}
             onChange={(e) => setOrderId(e.target.value)}
-            className="flex-1 bg-cream/50 border border-forest/10 rounded-2xl px-6 py-4 outline-none focus:border-gold focus:bg-cream transition-all text-forest-dark font-medium placeholder:text-forest-light/50"
+            className="flex-1 bg-cream/50 border border-forest/10 rounded-2xl px-6 py-4 outline-none focus:border-gold focus:bg-cream transition-all text-forest-dark font-medium placeholder:text-forest-light/50 font-sans"
           />
           <button 
             type="submit"
-            className="bg-forest hover:bg-forest-dark text-cream px-8 py-4 rounded-2xl font-bold tracking-widest uppercase text-xs flex items-center gap-2 transition-colors shadow-lg shadow-forest/20"
+            className="bg-forest hover:bg-forest-dark text-cream px-8 py-4 rounded-2xl font-bold tracking-widest uppercase text-xs flex items-center gap-2 transition-colors shadow-lg shadow-forest/20 font-royal"
           >
             <Search size={18} strokeWidth={2} /> Find
           </button>
         </form>
 
         {error && (
-          <div className="p-4 bg-red-50 text-red-700 border border-red-100 rounded-xl text-center font-medium mb-8">
+          <div className="p-4 bg-red-50 text-red-700 border border-red-100 rounded-xl text-center font-medium mb-8 font-sans">
             {error}
           </div>
         )}
@@ -72,39 +72,39 @@ export default function Checkout() {
             </div>
 
             <div className="text-center mb-10 border-b border-dashed border-forest/20 pb-10 relative z-10">
-              <h3 className="text-3xl font-serif font-bold tracking-widest text-forest-dark uppercase mb-2">Regal Crest</h3>
-              <p className="text-forest-light text-xs tracking-[0.2em] uppercase mb-6">Premium Dining</p>
+              <h3 className="text-3xl font-royal font-bold tracking-widest text-forest-dark uppercase mb-2">Regal Crest</h3>
+              <p className="text-forest-light text-xs tracking-[0.2em] uppercase mb-6 font-royal">Premium Dining</p>
               
               <div className="inline-block bg-white px-6 py-2 rounded-full border border-forest/10">
-                <p className="text-forest-dark font-semibold text-sm">Receipt #{bill.orderId} • Table {bill.tableNumber}</p>
+                <p className="text-forest-dark font-semibold text-sm font-sans">Receipt #{bill.orderId} • Table {bill.tableNumber}</p>
               </div>
             </div>
 
-            <div className="space-y-4 mb-10 relative z-10">
+            <div className="space-y-4 mb-10 relative z-10 font-sans">
               {bill.items.map((item, idx) => (
                 <div key={idx} className="flex justify-between text-sm font-medium text-forest-dark border-b border-forest/5 pb-3 last:border-0">
                   <div>
                     <span className="text-gold mr-3">{item.quantity}x</span> <span>{item.name}</span>
                   </div>
-                  <div className="font-serif">${item.subtotal.toFixed(2)}</div>
+                  <div className="font-royal">${item.subtotal.toFixed(2)}</div>
                 </div>
               ))}
             </div>
 
             <div className="border-t border-dashed border-forest/20 pt-8 relative z-10">
-              <div className="flex justify-between text-2xl font-serif text-forest-dark font-bold">
+              <div className="flex justify-between text-2xl font-royal text-forest-dark font-bold">
                 <span>Total</span>
                 <span className="text-gold">${bill.total.toFixed(2)}</span>
               </div>
-              <div className="text-center mt-12 text-sm text-forest-light font-medium">
+              <div className="text-center mt-12 text-sm text-forest-light font-medium font-sans">
                 <p className="uppercase tracking-wider text-xs mb-2">Status: {bill.status}</p>
-                <p className="font-serif italic text-lg">Thank you for dining with us.</p>
+                <p className="font-royal italic text-lg">Thank you for dining with us.</p>
               </div>
             </div>
 
             <button 
               onClick={() => window.print()}
-              className="mt-10 w-full bg-forest-dark hover:bg-black text-cream py-4 rounded-xl font-bold tracking-widest uppercase text-xs transition-colors relative z-10 shadow-lg"
+              className="mt-10 w-full bg-forest-dark hover:bg-black text-cream py-4 rounded-xl font-bold tracking-widest uppercase text-xs transition-colors relative z-10 shadow-lg font-royal"
             >
               Print Receipt
             </button>
