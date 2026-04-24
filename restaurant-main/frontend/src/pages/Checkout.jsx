@@ -86,15 +86,23 @@ export default function Checkout() {
                   <div>
                     <span className="text-gold mr-3">{item.quantity}x</span> <span>{item.name}</span>
                   </div>
-                  <div className="font-royal">${item.subtotal.toFixed(2)}</div>
+                  <div className="font-royal">₹{item.subtotal.toFixed(2)}</div>
                 </div>
               ))}
             </div>
 
-            <div className="border-t border-dashed border-forest/20 pt-8 relative z-10">
-              <div className="flex justify-between text-2xl font-royal text-forest-dark font-bold">
-                <span>Total</span>
-                <span className="text-gold">${bill.total.toFixed(2)}</span>
+            <div className="border-t border-dashed border-forest/20 pt-8 relative z-10 space-y-3">
+              <div className="flex justify-between text-sm font-medium text-forest-light">
+                <span>Subtotal</span>
+                <span>₹{bill.total.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-sm font-medium text-forest-light">
+                <span>GST (5%)</span>
+                <span>₹{(bill.total * 0.05).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-2xl font-royal text-forest-dark font-bold pt-4 border-t border-forest/10">
+                <span>Total Amount</span>
+                <span className="text-gold">₹{(bill.total * 1.05).toFixed(2)}</span>
               </div>
               <div className="text-center mt-12 text-sm text-forest-light font-medium font-sans">
                 <p className="uppercase tracking-wider text-xs mb-2">Status: {bill.status}</p>

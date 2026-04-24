@@ -50,7 +50,7 @@ export default function Orders() {
             <div className="flex justify-between items-start mb-6 pt-2">
               <div>
                 <h3 className="text-2xl font-royal text-forest-dark">Table {order.table_number}</h3>
-                <p className="text-xs text-forest-light tracking-wide uppercase mt-1 font-sans">Order #{order.id} • {new Date(order.created_at).toLocaleTimeString()}</p>
+                <p className="text-xs text-forest-light tracking-wide uppercase mt-1 font-sans">Order #{order.id} • {new Date(order.created_at.replace(' ', 'T')).toLocaleTimeString('en-IN')}</p>
               </div>
               <span className="px-4 py-1.5 bg-forest/5 text-forest-dark border border-forest/10 text-xs font-bold rounded-full uppercase tracking-wider font-sans">
                 {order.status}
@@ -58,7 +58,7 @@ export default function Orders() {
             </div>
 
             <div className="flex-1 mb-8">
-              <p className="font-royal text-xl text-forest-dark">Total: <span className="text-gold font-bold">${order.total.toFixed(2)}</span></p>
+              <p className="font-royal text-xl text-forest-dark">Total: <span className="text-gold font-bold">₹{order.total.toFixed(2)}</span></p>
             </div>
 
             <button 

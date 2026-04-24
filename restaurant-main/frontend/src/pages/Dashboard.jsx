@@ -43,7 +43,7 @@ export default function Dashboard() {
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Total Revenue</p>
-            <p className="text-3xl font-royal text-forest-dark">${(summary.total_revenue || 0).toFixed(2)}</p>
+            <p className="text-3xl font-royal text-forest-dark">₹{(summary.total_revenue || 0).toFixed(2)}</p>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ export default function Dashboard() {
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Avg. Order Value</p>
             <p className="text-3xl font-royal text-forest-dark">
-              ${summary.total_bills > 0 ? (summary.total_revenue / summary.total_bills).toFixed(2) : '0.00'}
+              ₹{summary.total_bills > 0 ? (summary.total_revenue / summary.total_bills).toFixed(2) : '0.00'}
             </p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function Dashboard() {
                 <p className="text-sm text-cream/70 font-sans leading-relaxed">{log.details}</p>
               </div>
               <div className="text-xs font-medium text-cream/50 tracking-wider font-sans">
-                {new Date(log.timestamp).toLocaleTimeString()}
+                {new Date(log.timestamp.replace(' ', 'T')).toLocaleTimeString('en-IN')}
               </div>
             </div>
           ))}

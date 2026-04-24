@@ -143,13 +143,15 @@ app.put('/api/orders/:id/complete', async (req, res) => {
         // Get total amount for bill
         const orderDetailsSql = queries['get_order_details_by_id'];
         const items = await allQuery(orderDetailsSql, [req.params.id]);
-        const totalAmount = items.reduce((sum, item) => sum + item.subtotal, 0);
+        const subtotal = items.reduce((sum, item) => sum + item.subtotal, 0);
+        const gst = subtotal * 0.05;
+        const grandTotal = subtotal + gst;
 
         // Generate Bill
         const generateBillSql = queries['generate_bill'];
-        const billResult = await runQuery(generateBillSql, [req.params.id, totalAmount]);
+        const billResult = await runQuery(generateBillSql, [req.params.id, grandTotal]);
         
-        res.json({ message: 'Order completed and bill generated', billId: billResult.lastID, totalAmount });
+        res.json({ message: 'Order completed and bill generated', billId: billResult.lastID, subtotal, gst, grandTotal });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

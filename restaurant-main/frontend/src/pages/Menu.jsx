@@ -63,7 +63,7 @@ export default function Menu() {
                 <div key={item.id} className="bg-white p-6 rounded-[1.5rem] shadow-sm border border-cream-dark flex justify-between items-center group hover:shadow-md transition-all duration-300">
                   <div>
                     <h4 className="font-royal text-lg font-semibold text-forest-dark mb-1 group-hover:text-gold transition-colors">{item.name}</h4>
-                    <p className="text-forest-light font-medium font-sans">${item.price.toFixed(2)}</p>
+                    <p className="text-forest-light font-medium font-sans">₹{item.price.toFixed(2)}</p>
                   </div>
                   <button 
                     onClick={() => addToCart(item)}
@@ -102,16 +102,24 @@ export default function Menu() {
                 <div className="text-cream/90">
                   <span className="text-gold mr-2">{item.quantity}x</span> {item.name}
                 </div>
-                <div className="font-royal">${(item.price * item.quantity).toFixed(2)}</div>
+                <div className="font-royal">₹{(item.price * item.quantity).toFixed(2)}</div>
               </div>
             ))}
             {cart.length === 0 && <p className="text-cream/50 text-sm font-royal italic text-center py-4">Your order is empty</p>}
           </div>
 
-          <div className="border-t border-white/10 pt-6 mb-8">
-            <div className="flex justify-between items-center text-xl font-royal">
-              <span className="text-cream/80">Total</span>
-              <span className="text-gold font-semibold">${total.toFixed(2)}</span>
+          <div className="border-t border-white/10 pt-6 mb-8 space-y-3">
+            <div className="flex justify-between items-center text-sm font-sans text-cream/70">
+              <span>Subtotal</span>
+              <span>₹{total.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between items-center text-sm font-sans text-cream/70">
+              <span>GST (5%)</span>
+              <span>₹{(total * 0.05).toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between items-center text-xl font-royal pt-2 border-t border-white/5">
+              <span className="text-cream/80">Grand Total</span>
+              <span className="text-gold font-semibold">₹{(total * 1.05).toFixed(2)}</span>
             </div>
           </div>
 
