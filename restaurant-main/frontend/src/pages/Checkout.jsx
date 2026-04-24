@@ -45,9 +45,10 @@ export default function Checkout() {
         <form onSubmit={searchOrder} className="flex gap-4 mb-10">
           <input 
             type="number" 
+            min="1"
             placeholder="Enter Order ID" 
             value={orderId}
-            onChange={(e) => setOrderId(e.target.value)}
+            onChange={(e) => setOrderId(Math.max(1, parseInt(e.target.value) || '').toString())}
             className="flex-1 bg-cream/50 border border-forest/10 rounded-2xl px-6 py-4 outline-none focus:border-gold focus:bg-cream transition-all text-forest-dark font-medium placeholder:text-forest-light/50 font-sans"
           />
           <button 
@@ -94,15 +95,15 @@ export default function Checkout() {
             <div className="border-t border-dashed border-forest/20 pt-8 relative z-10 space-y-3">
               <div className="flex justify-between text-sm font-medium text-forest-light">
                 <span>Subtotal</span>
-                <span>₹{bill.total.toFixed(2)}</span>
+                <span>₹{(bill.total || 0).toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-sm font-medium text-forest-light">
                 <span>GST (5%)</span>
-                <span>₹{(bill.total * 0.05).toFixed(2)}</span>
+                <span>₹{((bill.total || 0) * 0.05).toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-2xl font-royal text-forest-dark font-bold pt-4 border-t border-forest/10">
                 <span>Total Amount</span>
-                <span className="text-gold">₹{(bill.total * 1.05).toFixed(2)}</span>
+                <span className="text-gold">₹{((bill.total || 0) * 1.05).toFixed(2)}</span>
               </div>
               <div className="text-center mt-12 text-sm text-forest-light font-medium font-sans">
                 <p className="uppercase tracking-wider text-xs mb-2">Status: {bill.status}</p>

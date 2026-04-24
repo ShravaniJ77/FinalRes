@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { DollarSign, TrendingUp, Receipt, Activity } from 'lucide-react';
+import { IndianRupee, TrendingUp, Receipt, Activity } from 'lucide-react';
 
 export default function Dashboard() {
   const [summary, setSummary] = useState({ total_revenue: 0, total_bills: 0 });
@@ -39,7 +39,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-cream-dark flex items-center gap-6 hover:shadow-md transition-shadow">
           <div className="p-4 bg-forest/5 text-forest rounded-2xl">
-            <DollarSign size={32} strokeWidth={1.5} />
+            <IndianRupee size={32} strokeWidth={1.5} />
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Total Revenue</p>
@@ -48,8 +48,9 @@ export default function Dashboard() {
         </div>
 
         <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-cream-dark flex items-center gap-6 hover:shadow-md transition-shadow">
-          <div className="p-4 bg-forest/5 text-forest rounded-2xl">
+          <div className="p-4 bg-forest/5 text-forest rounded-2xl relative">
             <Receipt size={32} strokeWidth={1.5} />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold text-forest mt-1">₹</div>
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Total Bills Generated</p>
@@ -64,7 +65,7 @@ export default function Dashboard() {
           <div>
             <p className="text-xs uppercase tracking-wider text-forest-light font-semibold mb-1">Avg. Order Value</p>
             <p className="text-3xl font-royal text-forest-dark">
-              ₹{summary.total_bills > 0 ? (summary.total_revenue / summary.total_bills).toFixed(2) : '0.00'}
+              ₹{(summary.total_bills > 0 ? (summary.total_revenue / summary.total_bills) : 0).toFixed(2)}
             </p>
           </div>
         </div>

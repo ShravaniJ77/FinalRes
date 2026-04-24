@@ -45,5 +45,5 @@ SELECT SUM(total_amount) as total_revenue, COUNT(id) as total_bills FROM Bills;
 -- Get logs (Recent Orders/Bills for the UI Toggle feature)
 SELECT 'Order Placed' as event, 'Table ' || table_number || ' - Status: ' || status as details, created_at as timestamp FROM Orders
 UNION ALL
-SELECT 'Bill Generated' as event, 'Order ID: ' || order_id || ' - Amount: $' || total_amount as details, paid_at as timestamp FROM Bills
+SELECT 'Bill Generated' as event, 'Order ID: ' || order_id || ' - Amount: ₹' || total_amount as details, paid_at as timestamp FROM Bills
 ORDER BY timestamp DESC LIMIT 20;

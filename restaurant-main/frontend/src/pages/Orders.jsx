@@ -58,7 +58,7 @@ export default function Orders() {
             </div>
 
             <div className="flex-1 mb-8">
-              <p className="font-royal text-xl text-forest-dark">Total: <span className="text-gold font-bold">₹{order.total.toFixed(2)}</span></p>
+              <p className="font-royal text-xl text-forest-dark">Total: <span className="text-gold font-bold">₹{(order.total || 0).toFixed(2)}</span></p>
             </div>
 
             <button 
