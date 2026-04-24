@@ -123,8 +123,9 @@ export default function Menu() {
             <label className="block text-xs uppercase tracking-wider text-cream/70 mb-2 font-royal">Table Number</label>
             <input 
               type="number" 
+              min="1"
               value={tableNumber} 
-              onChange={e => setTableNumber(e.target.value)}
+              onChange={e => setTableNumber(Math.max(1, parseInt(e.target.value) || 1).toString())}
               className="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 outline-none focus:border-gold transition-colors text-cream font-medium font-sans"
             />
           </div>
