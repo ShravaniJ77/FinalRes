@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Plus, ShoppingCart, Send } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Send } from 'lucide-react';
 
 export default function Menu() {
   const [menuItems, setMenuItems] = useState([]);
@@ -26,6 +26,17 @@ export default function Menu() {
       setCart(cart.map(c => c.id === item.id ? { ...c, quantity: c.quantity + 1 } : c));
     } else {
       setCart([...cart, { ...item, quantity: 1 }]);
+    }
+  };
+
+  const removeFromCart = (itemId) => {
+    const existing = cart.find(c => c.id === itemId);
+    if (!existing) return;
+    
+    if (existing.quantity > 1) {
+      setCart(cart.map(c => c.id === itemId ? { ...c, quantity: c.quantity - 1 } : c));
+    } else {
+      setCart(cart.filter(c => c.id !== itemId));
     }
   };
 
@@ -59,20 +70,42 @@ export default function Menu() {
           <div key={cat} className="space-y-6">
             <h3 className="text-2xl font-royal text-forest-dark border-b border-forest/10 pb-4">{cat}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {menuItems.filter(m => m.category === cat).map(item => (
-                <div key={item.id} className="bg-white p-6 rounded-[1.5rem] shadow-sm border border-cream-dark flex justify-between items-center group hover:shadow-md transition-all duration-300">
-                  <div>
-                    <h4 className="font-royal text-lg font-semibold text-forest-dark mb-1 group-hover:text-gold transition-colors">{item.name}</h4>
-                    <p className="text-forest-light font-medium font-sans">₹{item.price.toFixed(2)}</p>
+              {menuItems.filter(m => m.category === cat).map(item => {
+                const cartItem = cart.find(c => c.id === item.id);
+                return (
+                  <div key={item.id} className="bg-white p-6 rounded-[1.5rem] shadow-sm border border-cream-dark flex justify-between items-center group hover:shadow-md transition-all duration-300">
+                    <div>
+                      <h4 className="font-royal text-lg font-semibold text-forest-dark mb-1 group-hover:text-gold transition-colors">{item.name}</h4>
+                      <p className="text-forest-light font-medium font-sans">₹{item.price.toFixed(2)}</p>
+                    </div>
+                    
+                    {cartItem ? (
+                      <div className="flex items-center gap-3 bg-forest text-cream rounded-full px-2 py-1 shadow-md animate-in zoom-in duration-200">
+                        <button 
+                          onClick={() => removeFromCart(item.id)}
+                          className="p-1.5 hover:bg-white/10 rounded-full transition-colors"
+                        >
+                          <Minus size={16} strokeWidth={3} />
+                        </button>
+                        <span className="font-bold min-w-[1.2rem] text-center font-sans">{cartItem.quantity}</span>
+                        <button 
+                          onClick={() => addToCart(item)}
+                          className="p-1.5 hover:bg-white/10 rounded-full transition-colors"
+                        >
+                          <Plus size={16} strokeWidth={3} />
+                        </button>
+                      </div>
+                    ) : (
+                      <button 
+                        onClick={() => addToCart(item)}
+                        className="p-3 rounded-full bg-cream hover:bg-forest hover:text-cream text-forest transition-colors shadow-sm"
+                      >
+                        <Plus size={20} strokeWidth={2} />
+                      </button>
+                    )}
                   </div>
-                  <button 
-                    onClick={() => addToCart(item)}
-                    className="p-3 rounded-full bg-cream hover:bg-forest hover:text-cream text-forest transition-colors shadow-sm"
-                  >
-                    <Plus size={20} strokeWidth={2} />
-                  </button>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         ))}
